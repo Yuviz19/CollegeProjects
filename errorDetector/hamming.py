@@ -8,13 +8,13 @@ def calc_parity_count(m):
 def hamming_encode(data):
     m = len(data)
     r = calc_parity_count(m)
-    n = m + r                          # total codeword length
-    bits = [None] * (n + 1)            # 1-based: ignore index 0
+    n = m + r
+    bits = [None] * (n + 1)
 
     di = 0
     for pos in range(1, n + 1):
-        if pos & (pos - 1) == 0:       # pos is a power of 2 -> parity spot
-            bits[pos] = "?"            # filled in step 2
+        if pos & (pos - 1) == 0:
+            bits[pos] = "?" 
         else:
             bits[pos] = data[di]
             di += 1
@@ -28,12 +28,12 @@ def hamming_encode(data):
         bits[p] = str(parity)
         p *= 2
 
-    return "".join(bits[1:])           # skip the unused index 0
+    return "".join(bits[1:])
 
 
 def hamming_decode(received):
     n = len(received)
-    bits = [None] + list(received)     # 1-based indexing
+    bits = [None] + list(received)
 
     error_position = 0
     p = 1
@@ -42,7 +42,7 @@ def hamming_decode(received):
         for pos in range(1, n + 1):
             if pos != p and (pos & p) != 0:
                 parity ^= int(bits[pos])
-        if parity != int(bits[p]):     # this check failed
+        if parity != int(bits[p]):
             error_position += p
         p *= 2
 
